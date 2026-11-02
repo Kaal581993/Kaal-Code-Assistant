@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+KAAL_ASSIST_ROOT=$(CDPATH= cd -P "$(dirname "$0")" && pwd)
+exec python3 "$KAAL_ASSIST_ROOT/tools/cli.py" "$@"

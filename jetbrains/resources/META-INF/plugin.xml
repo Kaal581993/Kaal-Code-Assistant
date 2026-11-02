@@ -1,0 +1,12 @@
+<idea-plugin>
+  <id>com.kaal.assist</id>
+  <name>Kaal Assist — Your Keys &amp; Local Models</name>
+  <version>0.1.0</version>
+  <vendor>Kaal</vendor>
+  <description><![CDATA[Lightweight consumer coding assistant using your own Gemini, Claude or OpenAI/Codex API keys, plus automatically discovered local Ollama models. Includes project search, reviewed file edits, and individually approved commands. No intermediary credits or account required. Python 3.9+ is required.]]></description>
+  <idea-version since-build="253" until-build="262.*"/>
+  <depends>com.intellij.modules.platform</depends>
+  <extensions defaultExtensionNs="com.intellij">
+    <toolWindow id="Kaal Assist" anchor="right" factoryClass="com.kaal.assist.AssistToolWindowFactory" icon="/icons/assist.svg"/>
+  </extensions>
+</idea-plugin>

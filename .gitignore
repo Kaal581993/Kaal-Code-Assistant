@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+build/
+dist/
+.env
+.idea/
+*.key
+node_modules/
+.install-backups/
+.install-state.json

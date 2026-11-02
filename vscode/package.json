@@ -1,0 +1,38 @@
+{
+  "name": "kaal-code-assistant",
+  "displayName": "Kaal Assist — Your Keys & Local Models",
+  "description": "A lightweight consumer coding assistant for Gemini, Claude, OpenAI/Codex API models and local Ollama. Your provider keys, reviewed edits, no intermediary credits.",
+  "version": "0.1.0",
+  "publisher": "kaal",
+  "license": "MIT",
+  "engines": { "vscode": "^1.89.0" },
+  "categories": ["AI", "Other"],
+  "main": "./extension.js",
+  "activationEvents": ["onView:kaalAssist.chat"],
+  "capabilities": { "untrustedWorkspaces": { "supported": false }, "virtualWorkspaces": false },
+  "contributes": {
+    "commands": [
+      { "command": "kaalAssist.open", "title": "Kaal Assist: Open Assistant" },
+      { "command": "kaalAssist.setKey", "title": "Kaal Assist: Set Provider API Key" },
+      { "command": "kaalAssist.removeKey", "title": "Kaal Assist: Remove Provider API Key" },
+      { "command": "kaalAssist.explain", "title": "Kaal Assist: Explain Selection" },
+      { "command": "kaalAssist.fix", "title": "Kaal Assist: Fix Selection" }
+    ],
+    "viewsContainers": { "activitybar": [{ "id": "kaalAssist", "title": "Kaal Assist", "icon": "media/icon.svg" }] },
+    "views": { "kaalAssist": [{ "id": "kaalAssist.chat", "name": "Coding Assistant", "type": "webview" }] },
+    "menus": { "editor/context": [
+      { "command": "kaalAssist.explain", "when": "editorHasSelection", "group": "kaalAssist" },
+      { "command": "kaalAssist.fix", "when": "editorHasSelection", "group": "kaalAssist" }
+    ] },
+    "configuration": {
+      "title": "Kaal Assist",
+      "properties": {
+        "kaalAssist.pythonPath": { "type": "string", "default": "", "description": "Optional Python 3.9+ executable. Empty detects python3/py automatically." },
+        "kaalAssist.ollamaUrl": { "type": "string", "default": "", "description": "Optional local Ollama URL. Empty detects OLLAMA_HOST, the K.A.A.L router and standard Ollama." },
+        "kaalAssist.maxSteps": { "type": "integer", "default": 8, "minimum": 1, "maximum": 20, "description": "Maximum provider requests per task." },
+        "kaalAssist.maxOutputTokens": { "type": "integer", "default": 4096, "minimum": 128, "maximum": 8192, "description": "Maximum generated tokens per provider request." }
+      }
+    }
+  },
+  "scripts": { "test": "node --test test/*.test.js" }
+}

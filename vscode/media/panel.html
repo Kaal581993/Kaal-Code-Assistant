@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src {{CSP}}; script-src 'nonce-{{NONCE}}';"><link rel="stylesheet" href="{{CSS}}"><title>Kaal Assist</title></head><body>
+<header><strong>Kaal Assist</strong><span>Your keys · Your models</span></header>
+<div class="row"><select id="provider" aria-label="Model provider"><option value="gemini">Google Gemini</option><option value="anthropic">Claude / Anthropic</option><option value="openai">OpenAI / Codex API</option><option value="ollama">Ollama (local)</option></select><button id="key">Add API key</button></div>
+<div class="row"><input id="model" list="models" placeholder="Refresh models or enter a model ID" aria-label="Model ID"><datalist id="models"></datalist><button id="refresh" title="Fetch models available to this key or local server">Refresh</button></div>
+<div class="row"><select id="mode" aria-label="Assistant mode"><option value="ask">Ask · read project</option><option value="agent">Agent · review edits</option></select><button id="clear" class="quiet">New chat</button></div>
+<div id="transcript" role="log" aria-label="Conversation"><div class="welcome">Connect Gemini with your API key, or choose Ollama and refresh to find installed models. Ask about your project or switch to Agent for reviewed code changes.</div></div>
+<div id="status" role="status">Ready</div><div id="usage"></div>
+<footer><textarea id="prompt" rows="4" placeholder="Ask a question or describe a coding task…" aria-label="Message"></textarea>
+<div class="options"><label><input id="context" type="checkbox" checked> Include active file / selection</label><label><input id="commands" type="checkbox"> Allow commands (ask each time)</label></div>
+<div class="row"><button id="send" class="primary">Send</button><button id="stop" disabled>Stop</button></div><small>Cloud requests use the selected provider’s API balance. Ollama inference stays local.</small></footer>
+<script nonce="{{NONCE}}" src="{{JS}}"></script></body></html>
