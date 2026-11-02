@@ -50,7 +50,7 @@ def build_vscode(output):
                 archive.write(path, "extension/" + path.relative_to(source).as_posix())
         for path in (ROOT / "backend").glob("*.py"):
             archive.write(path, "extension/backend/" + path.name)
-        for name in ("README.md", "LICENSE"):
+        for name in ("README.md", "INSTALL.md", "VALIDATION.md", "LICENSE"):
             archive.write(ROOT / name, "extension/" + name)
     return destination
 

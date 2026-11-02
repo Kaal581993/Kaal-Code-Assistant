@@ -125,7 +125,8 @@ def artifacts_for(ides, skip_build, ide_home):
               "jetbrains": ROOT / "dist" / f"kaal-assist-jetbrains-{VERSION}.zip"}
     for family in sorted(families):
         artifact = result[family]
-        sources = list((ROOT / "backend").glob("*.py")) + [ROOT / "README.md", ROOT / "LICENSE"]
+        sources = list((ROOT / "backend").glob("*.py")) + [ROOT / name for name in
+                   ("README.md", "INSTALL.md", "VALIDATION.md", "LICENSE", "tools/build.py")]
         sources += [p for p in (ROOT / ("vscode" if family == "vscode" else "jetbrains")).rglob("*") if p.is_file()]
         outdated = not artifact.exists() or max(p.stat().st_mtime for p in sources) > artifact.stat().st_mtime
         if outdated and not skip_build:
